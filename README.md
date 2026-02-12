@@ -3,7 +3,6 @@
 **Timer Pomodoro** configurabile, disponibile come **estensione Chrome** e come pagina web. Include preset per videoterminalisti (15 min di pausa ogni 2 ore), notifiche desktop e suono allo scadere.
 
 [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)](https://chrome.google.com/webstore)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
@@ -76,11 +75,6 @@ tomatoTimer/
 - **Chrome Extension API** (Manifest V3, Service Worker, Notifications)
 - **Web Notifications API** e **Web Audio API** (beep)
 
----
-
-## 📄 Licenza
-
-Questo progetto è rilasciato sotto licenza **MIT**. Vedi il file [LICENSE](LICENSE) per i dettagli.
 
 ---
 
