@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pomodoro Timer</title>
+        <link rel="stylesheet" href="./assets/css/style.css">
+        <link rel="icon"
+            href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍅</text></svg>">
+
+    </head>
+    <script src="./assets/script/app.js" defer></script>
+
+    <body>
+        <div class="title">
+            <h1 id="appTitle">Pomodoro Timer</h1>
+            <button id="languageBtn" class="language-btn" type="button" aria-label="Change language"><svg
+                    xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    fill="#1f1f1f">
+                    <path
+                        d="M325-111.5q-73-31.5-127.5-86t-86-127.5Q80-398 80-480.5t31.5-155q31.5-72.5 86-127t127.5-86Q398-880 480.5-880t155 31.5q72.5 31.5 127 86t86 127Q880-563 880-480.5T848.5-325q-31.5 73-86 127.5t-127 86Q563-80 480.5-80T325-111.5ZM480-162q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z" />
+                </svg></button>
+        </div>
+        <div class="card">
+
+
+            <div class="config">
+                <div class="config-fields">
+                    <div class="config-field">
+                        <label for="workMinutes" id="workLabel">Pomodoro</label>
+                        <input type="number" id="workMinutes" min="1" max="240" value="25" step="1" title="minuti" />
+                    </div>
+                    <span class="config-sep">·</span>
+                    <div class="config-field">
+                        <label for="breakMinutes" id="breakLabel">Break</label>
+                        <input type="number" id="breakMinutes" min="0.25" max="60" value="5" step="0.25"
+                            title="minuti" />
+                    </div>
+                </div>
+                <div class="config-preset">
+                    <button type="button" id="presetVdtBtn1" class="preset-btn">2h work / 15 min break</button><br><br>
+                    <button type="button" id="presetVdtBtn2" class="preset-btn">30 min / 3.75 min break</button>
+                </div>
+            </div>
+
+            <div class="mode"><span id="statusLabel">Status:</span> <span id="status" class="badge">Ready</span></div>
+
+            <div id="time" class="timer"></div>
+            <div id="progressTrack" class="progress-track" aria-label="Current phase progress">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="row">
+                <button id="startBtn">Start</button>
+                <button id="stopBtn" disabled>Stop</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+
+            <div id="hint" class="hint">
+                • Plays a sound at each timer end.<br>
+                • After the break, click <b>Start</b> to begin again.<br>
+                • VDT preset: 15 minutes break every 2 hours.
+            </div>
+            <p class="learn-more">
+                <a id="learnMoreLink" href="https://en.wikipedia.org/wiki/Pomodoro_Technique" target="_blank"
+                    rel="noopener">Learn more about the Pomodoro technique</a>
+            </p>
+        </div>
+
+        <footer class="footer">
+            <small>© <span id="copyrightYear"></span> Pomodoro Timer · <a href="https://github.com/baldozoran"
+                    target="_blank" rel="noopener" class="footer-link">@baldozoran</a></small>
+        </footer>
+
+        <!-- End-of-timer popup -->
+        <div id="notificationPopup" class="popup-overlay" aria-hidden="true">
+            <div class="popup-card">
+                <div class="popup-title" id="notificationPopupTitle">Pomodoro ended</div>
+                <p class="popup-body" id="notificationPopupBody"></p>
+                <p class="popup-hint" id="notificationPopupHint"></p>
+                <button type="button" id="notificationPopupOk" class="popup-ok">Close</button>
+            </div>
+        </div>
+
+        <div id="languageDialog" class="lang-overlay" aria-hidden="true">
+            <div class="lang-card">
+                <h2 id="langDialogTitle">Choose language</h2>
+                <p id="langDialogBody">Select your preferred language for Pomodoro Timer.</p>
+                <div class="lang-actions">
+                    <button type="button" class="lang-choice" data-lang-choice="en">🇬🇧 English</button>
+                    <button type="button" class="lang-choice" data-lang-choice="it">🇮🇹 Italiano</button>
+                </div>
+            </div>
+        </div>
+    </body>
+
+</html>
